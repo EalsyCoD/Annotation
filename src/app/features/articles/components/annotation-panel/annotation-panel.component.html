@@ -1,0 +1,45 @@
+<div class="annotation-card">
+  <h2>Аннотирование</h2>
+  <p class="hint">Напишите текст аннотации, выделите текст и нажмите кнопку "Добавить аннотацию".</p>
+
+  <div
+    class="annotation-host"
+    #annotationHost
+    (mouseup)="captureSelection()"
+    (keyup)="captureSelection()"
+    (mousemove)="onHostMouseMove($event)"
+    (mouseleave)="hideTooltip()"
+  ></div>
+
+  @if (isTooltipVisible) {
+    <div class="annotation-tooltip" [style.left.px]="tooltipX" [style.top.px]="tooltipY">
+      {{ tooltipText }}
+    </div>
+  }
+
+  <div class="toolbar">
+    <label>
+      Цвет:
+      <input type="color" [(ngModel)]="selectedColor" />
+    </label>
+    <input type="text" [(ngModel)]="annotationNote" placeholder="Текст аннотации" />
+    <button type="button" class="primary" (click)="emitAdd()">Добавить аннотацию</button>
+  </div>
+
+  @if (pendingRange; as range) {
+  <p class="selection-info">Выделено символов: {{ range.end - range.start }}</p>
+  }
+
+  <h3>Список аннотаций</h3>
+  <ul class="annotations-list">
+    @for (annotation of annotations; track annotation.id) {
+    <li>
+      <span class="sample-color" [style.backgroundColor]="annotation.color"></span>
+      <span class="annotation-text">{{ annotation.note }}</span>
+      <button type="button" class="danger" (click)="remove.emit(annotation.id)">Удалить</button>
+    </li>
+    } @empty {
+    <li class="empty">Аннотаций пока нет</li>
+    }
+  </ul>
+</div>

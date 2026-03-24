@@ -1,0 +1,17 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h1>Статьи</h1>
+    <button type="button" (click)="create.emit()">+ Новая</button>
+  </div>
+
+  <ul class="article-list">
+    @for (article of articles; track article.id) {
+      <li class="article-item" [class.selected]="article.id === selectedArticleId">
+        <button type="button" (click)="select.emit(article.id)">{{ article.title }}</button>
+        <button type="button" class="danger" (click)="delete.emit(article.id)">Удалить</button>
+      </li>
+    } @empty {
+      <li class="empty">Пока нет статей</li>
+    }
+  </ul>
+</aside>

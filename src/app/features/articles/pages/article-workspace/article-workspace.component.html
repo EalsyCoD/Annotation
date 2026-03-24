@@ -1,0 +1,35 @@
+<main class="layout">
+  <app-article-list
+    [articles]="articles()"
+    [selectedArticleId]="selectedArticleId()"
+    (create)="createArticle()"
+    (select)="selectArticle($event)"
+    (delete)="deleteArticle($event)"
+  />
+
+  <section class="content">
+    @if (selectedArticle; as article) {
+      <app-article-editor
+        [title]="titleDraft()"
+        [content]="contentDraft()"
+        (titleChange)="onTitleDraftChange($event)"
+        (contentChange)="onContentDraftChange($event)"
+        (save)="saveArticle($event)"
+      />
+
+      <app-annotation-panel
+        [content]="contentDraft()"
+        [annotations]="article.annotations"
+        (add)="addAnnotation($event)"
+        (addError)="onAnnotationAddError($event)"
+        (remove)="removeAnnotation($event)"
+      />
+    } @else {
+      <div class="empty-state">Создайте статью, чтобы начать работу.</div>
+    }
+  </section>
+</main>
+
+@if (status()) {
+  <p class="status">{{ status() }}</p>
+}

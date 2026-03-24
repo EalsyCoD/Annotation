@@ -1,0 +1,23 @@
+<div class="editor-card">
+  <label class="field">
+    <span>Заголовок</span>
+    <input
+      type="text"
+      [ngModel]="titleDraft"
+      (ngModelChange)="onTitleInput($event)"
+      placeholder="Введите заголовок"
+    />
+  </label>
+
+  <label class="field">
+    <span>Текст статьи</span>
+    <textarea
+      rows="12"
+      [ngModel]="contentDraft"
+      (ngModelChange)="onContentInput($event)"
+      placeholder="Введите текст статьи"
+    ></textarea>
+  </label>
+
+  <button type="button" class="primary" (click)="emitSave()">Сохранить статью</button>
+</div>
